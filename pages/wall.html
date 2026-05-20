@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Secret Wall - Khusar Phusar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'kp-bg': '#FFF5F8',
+                        'kp-pink': '#FF4081',
+                        'kp-pink-dark': '#D6336C',
+                        'kp-yellow': '#FFB6C1',
+                        'kp-yellow-dark': '#FF4081',
+                        'kp-text': '#2c3e50',
+                        'kp-gray': '#95a5a6',
+                        'kp-card-bg': '#ffffff',
+                    },
+                    fontFamily: {
+                        'serif': ['"Gatchina"', 'serif'],
+                        'sans': ['"Super Starfish"', 'sans-serif'],
+                        'marker': ['"Gatchina"', 'cursive'],
+                    },
+                    backgroundImage: {
+                        'paper-pattern': "url('https://www.transparenttextures.com/patterns/cream-paper.png')",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-kp-pink selection:text-white bg-kp-bg text-kp-text font-sans min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="w-full px-6 py-4 flex justify-between items-center max-w-7xl mx-auto leading-none relative z-10 border-b-2 border-kp-text/10">
+        <!-- Logo -->
+        <a href="../index.html" class="block shrink-0">
+            <img src="../logo.svg" alt="Khusar Phusar Logo" class="block h-20 w-20 object-contain">
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8 font-bold text-sm tracking-wide uppercase text-kp-text">
+            <a href="../index.html" class="hover:text-kp-pink transition-colors">Home</a>
+            <a href="wall.html" class="text-kp-pink transition-colors scribble-underline">Wall</a>
+            <a href="about.html" class="hover:text-kp-pink transition-colors">About</a>
+        </div>
+
+        <!-- CTA & Mobile Toggle -->
+        <div class="flex items-center gap-4">
+            <a href="../index.html#waitlist-form" class="hidden md:block bg-kp-pink text-white px-6 py-2 rounded-full font-bold shadow-[3px_3px_0px_rgba(0,0,0,0.2)] hover:shadow-[1px_1px_0px_rgba(0,0,0,0.2)] hover:translate-y-[2px] transition-all border-2 border-kp-text">
+                Early Access <i class="fas fa-bolt ml-1"></i>
+            </a>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-kp-text">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu (Hidden by default) -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-24 left-0 w-full bg-kp-bg border-y-2 border-kp-text shadow-lg z-50 flex flex-col items-center py-6 gap-6 font-bold text-lg tracking-wide uppercase text-kp-text">
+        <a href="../index.html" class="hover:text-kp-pink transition-colors">Home</a>
+        <a href="wall.html" class="text-kp-pink transition-colors scribble-underline">Wall</a>
+        <a href="about.html" class="hover:text-kp-pink transition-colors">About</a>
+        <a href="../index.html#waitlist-form" class="bg-kp-pink text-white px-8 py-3 rounded-full font-bold shadow-[3px_3px_0px_rgba(0,0,0,0.2)] border-2 border-kp-text mt-4">
+            Early Access <i class="fas fa-bolt ml-1"></i>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Left Side: Post Form -->
+        <div class="lg:col-span-5 space-y-6">
+            <div class="sticky top-6">
+                <div class="bg-kp-yellow rounded-2xl border-[3px] border-kp-text shadow-[4px_4px_0px_#2c3e50] p-6 relative overflow-hidden ticket-paper">
+                    <div class="absolute -right-8 -bottom-8 opacity-10 pointer-events-none text-kp-text">
+                        <i data-lucide="message-square" class="w-40 h-40"></i>
+                    </div>
+
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-kp-text text-white font-black text-[10px] px-2 py-0.5 rounded tracking-wider uppercase">100% Anonymous Tapri</span>
+                    </div>
+
+                    <h2 class="text-2xl md:text-3xl font-black tracking-tight text-kp-text leading-none font-serif">
+                        Dil me bojh kyun rakhna? <br><span class="text-white">Yahan nikaal do!</span>
+                    </h2>
+                    <p class="text-xs text-kp-text/80 font-bold mt-2">
+                        No login, no name, no track. Bas tumhara sach.
+                    </p>
+
+                    <form id="confession-form" class="mt-6 space-y-4">
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider mb-1.5 text-kp-text">Chunaav Karo (Tag):</label>
+                            <select name="tag" class="w-full bg-white text-kp-text font-bold text-xs p-3 rounded-xl border-2 border-kp-text focus:outline-none">
+                                <option value="#Confession">#Confession (Kuch kaand ho gaya)</option>
+                                <option value="#CollegeLife">#CollegeLife (Proxy aur Attendance roona)</option>
+                                <option value="#DilKiBaat">#DilKiBaat (One-sided aashiqui)</option>
+                                <option value="#LateNightOverthinking">#LateNightOverthinking (3 AM thoughts)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-wider mb-1.5 text-kp-text">Apni Dastaan Likho:</label>
+                            <textarea name="confession" required rows="4" placeholder="Apne crush ka naam likho ya HOD ki burai karo... koi judge nahi karega, promised!" class="w-full bg-white text-kp-text placeholder-kp-text/40 px-4 py-3 rounded-xl border-2 border-kp-text font-semibold text-sm focus:outline-none resize-none"></textarea>
+                        </div>
+
+                        <button id="confession-submit-btn" type="submit" class="w-full bg-kp-text text-white font-black py-3.5 rounded-xl border-2 border-transparent hover:bg-zinc-800 transition flex items-center justify-center gap-2 uppercase tracking-wider text-xs shadow-md">
+                            Post Anonymously <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="mt-4 bg-white/60 border border-kp-text/30 rounded-xl p-4 flex items-center gap-3">
+                    <div class="text-kp-pink bg-white p-2 rounded-lg border border-kp-text/20 shrink-0">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-xs font-semibold text-kp-text/80">
+                        Humara server encryption itna tight hai ki khud founder ko bhi nahi pata chalega yeh kisne likha hai. <span class="font-bold text-kp-pink">Chill karo.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Wall Feed -->
+        <div class="lg:col-span-7 space-y-6 relative">
+            <div class="flex items-center justify-between border-b-2 border-kp-text pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <h3 class="font-serif font-bold text-xl tracking-wide text-kp-text">LIVE LAFDAS & TALKS</h3>
+                </div>
+                <span class="text-xs font-bold bg-kp-text text-kp-bg px-2.5 py-1 rounded-full">4,210 online now</span>
+            </div>
+
+            <div class="relative min-h-[500px] space-y-4">
+                
+                <!-- Overlay Message -->
+                <div class="absolute inset-0 z-30 flex flex-col items-center justify-start pt-24 px-4 pointer-events-none">
+                    <div class="bg-kp-pink text-white p-6 rounded-2xl border-[3px] border-kp-text shadow-[8px_8px_0px_#2c3e50] text-center max-w-md pointer-events-auto transform -rotate-2 hover:rotate-0 transition-transform">
+                        <div class="flex justify-center mb-3">
+                            <span class="bg-kp-yellow text-kp-text text-[10px] font-black uppercase px-2 py-0.5 rounded border border-kp-text">🚨 Access Denied Mere Bhai</span>
+                        </div>
+                        <h4 class="font-serif font-bold text-2xl tracking-wide leading-tight mb-3 text-white">Arre Re Re... <br>Itni Jaldi Kya Hai? 😉</h4>
+                        <p class="text-sm font-bold text-kp-bg leading-relaxed mb-5">
+                            Yahan pura college ka kachra aur 3 AM wale rone pade hain! Par sab dekhna hai toh pehle line me aao. Waitlist join karo aur launch ka intezaar karo!
+                        </p>
+                        <a href="../index.html" class="inline-flex items-center gap-2 bg-kp-yellow text-kp-text font-black text-xs px-5 py-3 rounded-xl border-2 border-kp-text shadow-[3px_3px_0px_#2c3e50] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0px_#2c3e50] transition-all">
+                            BHAI MUJHE DEKHNA HAI! <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Blurred Background Posts -->
+                <div class="filter blur-md opacity-30 select-none space-y-4 pointer-events-none">
+                    <div class="bg-white p-5 rounded-xl border-[3px] border-kp-text flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-xs bg-red-100 text-kp-pink font-black px-2 py-0.5 rounded">#Confession</span>
+                                <span class="text-xs text-kp-text/50">1m ago</span>
+                            </div>
+                            <p class="text-sm font-bold text-kp-text">"Maine hostel warden ki bike ki petrol nikaal kar apni scooty me daal di thi kyuki morning assignment submit karna tha..."</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border-[3px] border-kp-text flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-xs bg-amber-100 text-amber-700 font-black px-2 py-0.5 rounded">#DilKiBaat</span>
+                                <span class="text-xs text-kp-text/50">4m ago</span>
+                            </div>
+                            <p class="text-sm font-bold text-kp-text">"Third year mechanical engineering ki vo ladki jo hamesha library me window side baathti hai, usko dekh kar hi college aata hu bas."</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border-[3px] border-kp-text flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-xs bg-purple-100 text-purple-700 font-black px-2 py-0.5 rounded">#LateNight</span>
+                                <span class="text-xs text-kp-text/50">10m ago</span>
+                            </div>
+                            <p class="text-sm font-bold text-kp-text">"Corporate job me itna maza nahi aa raha jitna dosto ke sath chai ke tapri par baith kar gaali dene me aata tha. Missing old days..."</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border-[3px] border-kp-text flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-xs bg-blue-100 text-blue-700 font-black px-2 py-0.5 rounded">#CollegeLife</span>
+                                <span class="text-xs text-kp-text/50">12m ago</span>
+                            </div>
+                            <p class="text-sm font-bold text-kp-text">"Mass bunk plan karke khud hi class chala gaya tha assignments submit karne, pure batchmates block maar rakhe hain ab."</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Main Footer -->
+    <footer class="w-full mt-12 relative z-10">
+        <img src="../assets/footer.svg" alt="Khusar Phusar Footer" class="w-full h-auto">
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+            });
+        }
+
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        }
+
+        if (mobileMenu) {
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target === mobileMenu) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        }
+
+        // Confession Form Submission Logic
+        const confessionForm = document.getElementById('confession-form');
+        const confessionSubmitBtn = document.getElementById('confession-submit-btn');
+
+        if (confessionForm) {
+            confessionForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const originalContent = confessionSubmitBtn.innerHTML;
+                confessionSubmitBtn.innerHTML = 'Bheja jaa raha hai... ⏳';
+                confessionSubmitBtn.disabled = true;
+
+                const formData = new FormData(confessionForm);
+                const scriptURL = 'https://script.google.com/macros/s/AKfycbxE3DfSVzT3nr5xSCwarT0-C3adaInouyaiuMQL9iclbygQ1YDzxjtqbfosQHgO1aqnUQ/exec';
+                
+                formData.append('type', 'confession');
+
+                try {
+                    const response = await fetch(scriptURL, { method: 'POST', body: formData });
+                    const result = await response.json();
+                    
+                    if (result.result === 'success') {
+                        confessionSubmitBtn.innerHTML = 'Confession Posted! 🤫';
+                        confessionSubmitBtn.classList.replace('bg-kp-text', 'bg-green-500');
+                        confessionForm.reset();
+                    } else {
+                        throw new Error('Something went wrong');
+                    }
+                } catch (error) {
+                    console.error('Error!', error.message);
+                    confessionSubmitBtn.innerHTML = 'Kuch gadbad hai! ❌';
+                    setTimeout(() => {
+                        confessionSubmitBtn.innerHTML = originalContent;
+                        confessionSubmitBtn.disabled = false;
+                    }, 3000);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

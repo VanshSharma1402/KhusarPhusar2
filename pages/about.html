@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Khusar Phusar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'kp-bg': '#FFF5F8',
+                        'kp-pink': '#FF4081',
+                        'kp-pink-dark': '#D6336C',
+                        'kp-yellow': '#FFB6C1',
+                        'kp-yellow-dark': '#FF4081',
+                        'kp-text': '#2c3e50',
+                        'kp-gray': '#95a5a6',
+                        'kp-card-bg': '#ffffff',
+                    },
+                    fontFamily: {
+                        'serif': ['"Gatchina"', 'serif'],
+                        'sans': ['"Super Starfish"', 'sans-serif'],
+                        'marker': ['"Gatchina"', 'cursive'],
+                    },
+                    backgroundImage: {
+                        'paper-pattern': "url('https://www.transparenttextures.com/patterns/cream-paper.png')",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-kp-pink selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="w-full px-6 py-4 flex justify-between items-center max-w-7xl mx-auto leading-none relative z-10">
+        <!-- Logo -->
+        <a href="../index.html" class="block shrink-0">
+            <img src="../logo.svg" alt="Khusar Phusar Logo" class="block h-20 w-20 object-contain">
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8 font-bold text-sm tracking-wide uppercase text-kp-text">
+            <a href="../index.html" class="hover:text-kp-pink transition-colors">Home</a>
+            <a href="wall.html" class="hover:text-kp-pink transition-colors">Wall</a>
+            <a href="about.html" class="text-kp-pink transition-colors scribble-underline">About</a>
+        </div>
+
+        <!-- CTA & Mobile Toggle -->
+        <div class="flex items-center gap-4">
+            <a href="../index.html#waitlist-form" class="hidden md:block bg-kp-pink text-white px-6 py-2 rounded-full font-bold shadow-[3px_3px_0px_rgba(0,0,0,0.2)] hover:shadow-[1px_1px_0px_rgba(0,0,0,0.2)] hover:translate-y-[2px] transition-all border-2 border-kp-text">
+                Early Access <i class="fas fa-bolt ml-1"></i>
+            </a>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-kp-text">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu (Hidden by default) -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-24 left-0 w-full bg-kp-bg border-y-2 border-kp-text shadow-lg z-50 flex flex-col items-center py-6 gap-6 font-bold text-lg tracking-wide uppercase text-kp-text">
+        <a href="../index.html" class="hover:text-kp-pink transition-colors">Home</a>
+        <a href="wall.html" class="hover:text-kp-pink transition-colors">Wall</a>
+        <a href="about.html" class="text-kp-pink transition-colors scribble-underline">About</a>
+        <a href="../index.html#waitlist-form" class="bg-kp-pink text-white px-8 py-3 rounded-full font-bold shadow-[3px_3px_0px_rgba(0,0,0,0.2)] border-2 border-kp-text mt-4">
+            Early Access <i class="fas fa-bolt ml-1"></i>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-6 py-12 text-center relative z-10">
+        <span class="inline-block text-xs bg-kp-yellow border-2 border-kp-text px-3 py-1 rounded-full font-bold uppercase tracking-wider shadow-[2px_2px_0px_rgba(0,0,0,0.1)] transform -rotate-2">The Backstory</span>
+        <h2 class="font-serif font-bold text-4xl md:text-6xl tracking-tight leading-[1.1] text-kp-text mt-6 mb-6">
+            Suno, Ek Kahani <br><span class="text-kp-pink italic relative">
+                Bina Judgement Wali.
+                <svg class="absolute w-full h-3 -bottom-1 left-0 text-kp-pink" viewBox="0 0 100 10" preserveAspectRatio="none">
+                    <path d="M0 5 Q 50 0 100 5" stroke="currentColor" stroke-width="4" fill="none" />
+                </svg>
+            </span>
+        </h2>
+        <p class="text-lg md:text-xl text-kp-text/80 font-medium max-w-2xl mx-auto leading-relaxed">
+            We are tired of polished feeds, curated stories, blue ticks, and the endless pressure to look "perfect" online. 
+            <span class="font-bold text-kp-text">Khusar Phusar</span> is a cozy corner for the unfiltered, overthinking Indian internet.
+        </p>
+    </main>
+
+    <!-- Why Section -->
+    <section class="max-w-6xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10 border-b-2 border-kp-text/10 pb-16">
+        <div class="space-y-6">
+            <h3 class="font-serif font-bold text-3xl md:text-4xl text-kp-text mb-6">Why do we exist?</h3>
+            <div class="space-y-6 text-base font-medium text-kp-text/90 leading-relaxed">
+                <p>
+                    Remember late-night hostel terrace chats? Or whispering with your best friend during a boring lecture where you shared your deepest secrets, silly crushes, and random existential crises? 
+                </p>
+                <div class="font-bold bg-white p-6 rounded-2xl border-2 border-kp-text shadow-[4px_4px_0px_rgba(0,0,0,0.1)] transform rotate-1">
+                    "That safety to say anything without ruining your reputation is what we missed on today's social media."
+                </div>
+                <p>
+                    Whether you are an awkward college fresher struggling to make friends, dealing with a "what if" heartbreak, or just awake at 3 AM looking at the ceiling—you shouldn’t have to carry your emotional baggage alone just because your profile photo is attached to it.
+                </p>
+            </div>
+        </div>
+
+        <div class="bg-white/80 p-8 rounded-3xl border-2 border-kp-text shadow-[6px_6px_0px_rgba(0,0,0,0.1)] relative overflow-hidden ticket-paper">
+            <div class="absolute -top-4 -right-4 rotate-12 bg-kp-yellow font-black text-xs px-3 py-1 border-2 border-kp-text shadow-sm text-kp-text font-marker">
+                RULE BOOK
+            </div>
+            <h4 class="font-black text-2xl text-kp-pink uppercase tracking-wide mb-6">Humare Rules (Strictly Active):</h4>
+            
+            <ul class="space-y-5 font-bold text-sm text-kp-text/80">
+                <li class="flex items-start gap-3 bg-kp-bg/50 p-4 rounded-xl border border-kp-text/10">
+                    <div class="bg-kp-yellow text-kp-text rounded-full p-1.5 mt-0.5 shrink-0 border-2 border-kp-text shadow-sm"><i class="fas fa-check text-xs"></i></div>
+                    <span><strong class="text-kp-text">No Real Names, No DPs:</strong> You are defined by your raw feelings, not your appearance or status.</span>
+                </li>
+                <li class="flex items-start gap-3 bg-kp-bg/50 p-4 rounded-xl border border-kp-text/10">
+                    <div class="bg-kp-pink text-white rounded-full p-1.5 mt-0.5 shrink-0 border-2 border-kp-text shadow-sm"><i class="fas fa-check text-xs"></i></div>
+                    <span><strong class="text-kp-text">Zero Toxicity:</strong> Open vents are fine; hate speech or targeted bullying will be kicked out immediately. Pakka.</span>
+                </li>
+                <li class="flex items-start gap-3 bg-kp-bg/50 p-4 rounded-xl border border-kp-text/10">
+                    <div class="bg-blue-400 text-white rounded-full p-1.5 mt-0.5 shrink-0 border-2 border-kp-text shadow-sm"><i class="fas fa-check text-xs"></i></div>
+                    <span><strong class="text-kp-text">Purely Desi Context:</strong> Built authentically for your campus drama, local-train overthinking, and Chai-tapri vibes.</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="max-w-4xl mx-auto px-6 py-16 relative z-10">
+        <h3 class="font-serif font-bold text-3xl md:text-4xl text-center text-kp-text mb-12">Frequently Pucha Gaya Sawaal</h3>
+        
+        <div class="space-y-6">
+            <div class="bg-white p-6 rounded-2xl border-2 border-kp-text shadow-[4px_4px_0px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-transform">
+                <h4 class="font-black text-lg md:text-xl flex justify-between items-center text-kp-text">
+                    Is it truly 100% anonymous?
+                    <span class="text-kp-pink text-2xl font-marker">?</span>
+                </h4>
+                <p class="text-sm md:text-base text-kp-text/70 mt-3 font-medium leading-relaxed">
+                    Yes. We do not display your name, your handle, or your email anywhere on the feed. Your identity stays safely locked behind the scenes.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border-2 border-kp-text shadow-[4px_4px_0px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-transform">
+                <h4 class="font-black text-lg md:text-xl flex justify-between items-center text-kp-text">
+                    How do I get selected for those freebies?
+                    <span class="text-kp-yellow text-2xl">🎁</span>
+                </h4>
+                <p class="text-sm md:text-base text-kp-text/70 mt-3 font-medium leading-relaxed">
+                    When you sign up for early access, you get a unique queue rank. We randomly surprise waitlist members with Zomato, Amazon, and Starbucks vouchers right into their emails as our way of saying thanks!
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border-2 border-kp-text shadow-[4px_4px_0px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-transform">
+                <h4 class="font-black text-lg md:text-xl flex justify-between items-center text-kp-text">
+                    When is the official launch?
+                    <span class="text-blue-500 text-2xl">🚀</span>
+                </h4>
+                <p class="text-sm md:text-base text-kp-text/70 mt-3 font-medium leading-relaxed">
+                    We are opening the secret launch gates very soon exclusively to the early access crew first. Drop your email on the front page so you don't miss the link!
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+
+    <script>
+        // Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+            });
+        }
+
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        }
+
+        if (mobileMenu) {
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target === mobileMenu) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>unch?
+                    <span class="text-blue-500 text-2xl">🚀</span>
+                </h4>
+                <p class="text-sm md:text-base text-kp-text/70 mt-3 font-medium leading-relaxed">
+                    We are opening the secret launch gates very soon exclusively to the early access crew first. Drop your email on the front page so you don't miss the link!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="bg-kp-yellow border-t-[3px] border-b-[3px] border-kp-text py-12 text-center px-6 relative z-10">
+        <h4 class="font-black text-2xl md:text-3xl text-kp-text uppercase tracking-wide">Ready to embrace the Overthinking Club?</h4>
+        <div class="mt-6 flex justify-center">
+            <a href="../index.html#waitlist-form" class="bg-white text-kp-text font-black px-8 py-4 rounded-xl border-2 border-kp-text shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all flex items-center gap-2 uppercase">
+                <i class="fas fa-arrow-left"></i> Back to Secret Waitlist
+            </a>
+        </div>
+    </section>
+
+    <!-- Main Footer -->
+    <footer class="w-full mt-12 relative z-10">
+        <img src="../assets/footer.svg" alt="Khusar Phusar Footer" class="w-full h-auto">
+    </footer>
+
+</body>
+</html>

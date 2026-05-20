@@ -1,0 +1,34 @@
+{
+  "brand": {
+    "name": "Khusar Phusar",
+    "tagline": "India ka Anonymous Emotional Internet",
+    "subline": "Dil ki baat. Bina pehchaan."
+  },
+  "colors": {
+    "background": "#fdf6e3",
+    "primary": "#e74c8c",
+    "primaryDark": "#d6336c",
+    "accent": "#f1c40f",
+    "accentDark": "#f39c12",
+    "text": "#2c3e50",
+    "muted": "#95a5a6",
+    "card": "#fffbf0"
+  },
+  "fonts": {
+    "serif": "Libre Baskerville",
+    "sans": "Open Sans",
+    "marker": "Permanent Marker"
+  },
+  "sections": {
+    "hero": {
+      "headline": "India ka Anonymous Emotional Internet",
+      "cta": "Get Early Access",
+      "subtext": "No identity. No judgement. Bas asli baatein."
+    },
+    "features": [
+      { "title": "100% Anonymous", "description": "Koi naam nahi. Koi pehchaan nahi. Bas tum aur tumhari baatein." },
+      { "title": "Late Night Vibes", "description": "Jab sab so jaate hain, tab asli baatein shuru hoti hain." },
+      { "title": "Campus se Dil Tak", "description": "College life, dosti, pyaar, drama aur woh sab kuch." }
+    ]
+  }
+}
